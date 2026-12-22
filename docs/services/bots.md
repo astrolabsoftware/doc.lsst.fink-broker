@@ -101,24 +101,28 @@ kill 541199
 !!! warning "Rate limit"
     Slack API rate limits include sending up to 1 message per second. Exceeding this limit results in an error (non blocking) and extra messages will not be displayed. We internally added sleeps in the client, but we are improving the solution.
 
-Assuming you have an account on a Slack workspace, the first thing to do is to create a Slack App if you do not have one yet. Visit the Slack App Directory online ([api.slack.com/apps](api.slack.com/apps)) and:
+Assuming you have an account on a Slack workspace, the first thing to do is to create a Slack App if you do not have one yet. Visit the Slack App Directory online ([api.slack.com/apps](https://api.slack.com/apps)) and:
 
-1. Click "Create New App" → select "From scratch"
+1. Click "Create New App" → select "Pick features" → "Continue"
 2. Enter an app name (e.g., "MessageBot") and select your workspace
-3. Click "Create App"
-
-Then generate a Bot token:
-
-1. In the left sidebar, click "OAuth & Permissions"
-2. Scroll to "Scopes" and add these bot token scopes:
+3. In the bar under "What to do in slack ?" add
     1. `chat:write` (post messages)
     2. `channels:manage` (create channels)
     3. `channels:read` (list channels)
-3. Scroll up to "OAuth Tokens for Your Workspace" and click "Install to Workspace"
-4. Authorize the app
-5. Copy your Bot User OAuth Token (starts with `xoxb-`)
+4. Press "Continue"
+5. In "What it can respond to in Slack?" leave it blank and press "Continue"
+6. Press "Create and install"
 
-Then create a channel in your Slack workspace, click "Channel details" → select "Open channel details" → select "Integrations" → select "Add apps" and add your app. Then register the parameters on Fink for the topic you want to redirect alerts from:
+Once the app is created:
+
+7. Within the window  click on "Go to App Settings"
+
+In the left menu, below "Features", choose "OAuth & Permissions"
+
+8. Scroll to "OAuth Tokens" 
+9. Copy your Bot User OAuth Token (starts with `xoxb-`)
+
+Then create a public channel in your Slack workspace, click "Channel details" → select "Open channel details" → select "Agents & apps" → select "Add agents and apps" and add your app. Then register the parameters on Fink for the topic you want to redirect alerts from:
 
 ```bash
 finkctl topic subscribe \
@@ -127,6 +131,8 @@ finkctl topic subscribe \
     -slack_token <TOKEN> \
     -slack_channel <channel_name>
 ```
+
+For <channel_name> it is advisable to use the alphanumeric identification appearing in the end of the card "Channel details" rather than the given name of your channel.  
 
 If you already have a Telegram bot associated to this topic, this will not overwrite the Telegram parameters, and add alongside the Slack ones. You can check at any time your configuration per topic using `finkctl auth show -survey lsst`:
 
